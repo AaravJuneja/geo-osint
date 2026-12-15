@@ -60,11 +60,11 @@ Copy `.env.example` to `.env` locally and fill it in. For production, set these 
 
 This template is set up for Cloudflare Workers (Worker + static assets via the CF CLI):
 
-- Worker entry: `src/worker.js`, config in `wrangler.toml`
+- Worker entry: `src/worker.js`, configured in `cloudflare.config.ts`
 - Static directory: `public`. Build the panorama assets locally in step 2.
-- Add the `CHALLENGE_*` environment variables in Worker Settings → Variables (or `bunx wrangler secret put CHALLENGE_ANSWER` for the answer)
-- `bun run dev` (`bunx wrangler dev`) for local preview, `bun run deploy` (`bunx wrangler deploy`) to publish
-- `bunx wrangler login` once to authenticate the CF CLI
+- For a configured challenge, declare its `CHALLENGE_*` settings as `bindings.secret()` under `worker.env`. Pass the values in a private file with `bun run deploy --secrets-file .dev.vars`.
+- Run `bun run dev` for local preview and `bun run deploy` to publish.
+- Run `bun run cf auth login` once to authenticate the CLI.
 
 For a plain static host that cannot run `src/worker.js`, the viewer still works but submissions won't be validated.
 
